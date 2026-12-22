@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
@@ -11,6 +12,17 @@
     <audio id="audio" controls></audio>
     <canvas id="canvas" width="800" height="300"></canvas>
     <script src="script.js"></script>
+    <!-- Step 1: include our secure javascript file -->
+    <script src="https://www.desmos.com/api/v1.12/calculator.js?apiKey=657ad8200af84995b086ba0c4d3d340e"></script>
+
+    <!-- Step 2: add an element to the page -->
+    <div id="calculator" style="width: 600px; height: 400px;"></div>
+
+    <!-- Step 3: add the following lines of javascript -->
+    <script>
+        var elt = document.getElementById('calculator');
+        var calculator = Desmos.GraphingCalculator(elt);
+    </script>
 </body>
 
 </html>

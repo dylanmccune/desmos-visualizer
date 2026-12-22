@@ -25,6 +25,8 @@ audio.onplay = () => { // upon playing the song
 
         analyzer.fftSize = 256; // scary fast fourier transform, the math that lets this happen
 
+        analyzer.smoothingTimeConstant = 0.8;
+
         data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
         draw();
@@ -49,6 +51,9 @@ function draw() { // define a function called 'draw'
             barWidth - 1,
             height
         ); // create one bar!
+        ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 50%)`;
     }
+    exp = "d = \\left[" + data.toString() + "\\right]"
+    calculator.setExpression({ id: 'data', latex: exp });
     requestAnimationFrame(draw);
 }
