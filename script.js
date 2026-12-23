@@ -20,13 +20,7 @@ form.addEventListener("change", (event) => {
 });
 
 function handleStyleChange(style) {
-    if (style === "lines") {
-        loadGraph("lines");
-        console.log("Switched to lines mode");
-    } else if (style === "circle") {
-        loadGraph("circle")
-        console.log("Switched to circle mode");
-    }
+    loadGraph(style)
 }
 const graphOptions = {
     "pointsOfInterest": false,
@@ -41,6 +35,7 @@ async function loadGraph(name) {
     }
     graphState = await response.json();
     calculator.setState(graphState);
+    calculator.setExpression({ id: 'n', latex: `n=${n}` });
 }
 
 var elt = document.getElementById('calculator');
@@ -87,4 +82,3 @@ function draw() { // define a function called 'draw'
     requestAnimationFrame(draw);
 }
 
-calculator.setExpression({ id: 'n', latex: `n=${n}` });

@@ -1,49 +1,54 @@
 {
-  "version": 11,
-  "randomSeed": "583c8d11f5abac7a904c4c6c5623046c",
-  "graph": {
-    "viewport": {
-      "xmin": -2.479901374938222,
-      "ymin": -2.830322221396882,
-      "xmax": 2.4799013749382186,
-      "ymax": 2.830322221396882
+    "version": 11,
+    "randomSeed": "583c8d11f5abac7a904c4c6c5623046c",
+    "graph": {
+        "viewport": {
+            "xmin": -2.479901374938222,
+            "ymin": -2.806532680194345,
+            "xmax": 2.4799013749382186,
+            "ymax": 2.806532680194345
+        },
+        "__v12ViewportLatexStash": {
+            "xmin": "-2.479901374938222",
+            "xmax": "2.4799013749382186",
+            "ymin": "-2.806532680194345",
+            "ymax": "2.806532680194345"
+        }
     },
-    "__v12ViewportLatexStash": {
-      "xmin": "-2.479901374938222",
-      "xmax": "2.4799013749382186",
-      "ymin": "-2.830322221396882",
-      "ymax": "2.830322221396882"
-    }
-  },
-  "expressions": {
-    "list": [
-      {
-        "type": "expression",
-        "id": "data",
-        "color": "#2d70b3",
-        "latex": "d_{raw} = \\operatorname{repeat}\\left(0,n\\right)"
-      },
-      {
-        "type": "expression",
-        "id": "1",
-        "color": "#c74440",
-        "latex": "l=\\frac{\\pi}{64}\\cdot\\left[1...128\\right]"
-      },
-      {
-        "type": "expression",
-        "id": "2",
-        "color": "#2d70b3",
-        "latex": "\\operatorname{polygon}\\left(\\frac{\\left(\\sin\\left(l\\right),\\cos\\left(l\\right)\\right)}{3},d\\left(\\sin\\left(l\\right),\\cos\\left(l\\right)\\right)+\\frac{\\left(\\sin\\left(l\\right),\\cos\\left(l\\right)\\right)}{3}\\right)"
-      },
-      {
-        "type": "expression",
-        "id": "8",
-        "color": "#388c46",
-        "latex": "d=\\frac{d_{raw}}{255}"
-      }
-    ]
-  },
-  "includeFunctionParametersInRandomSeed": true,
-  "doNotMigrateMovablePointStyle": true,
-  "backmigrated": 15
+    "expressions": {
+        "list": [
+            {
+                "type": "expression",
+                "id": "data",
+                "color": "#2d70b3",
+                "latex": "d_{raw} = \\left[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\\right]"
+            },
+            {
+                "type": "expression",
+                "id": "1",
+                "color": "#c74440",
+                "latex": "l=\\frac{\\pi}{64}\\cdot\\left[1...128\\right]"
+            },
+            {
+                "type": "expression",
+                "id": "68",
+                "color": "#2d70b3",
+                "latex": "\\operatorname{polygon}\\left(d\\left(\\sin\\left(l\\right),\\cos\\left(l\\right)\\right)+\\frac{\\left(\\sin\\left(l\\right),\\cos\\left(l\\right)\\right)}{3}\\right)"
+            },
+            {
+                "type": "expression",
+                "id": "8",
+                "color": "#388c46",
+                "latex": "d=\\frac{d_{raw}}{255}"
+            },
+            {
+                "type": "expression",
+                "id": "n",
+                "color": "#c74440",
+                "latex": "n=128"
+            }
+        ]
+    },
+    "includeFunctionParametersInRandomSeed": true,
+    "doNotMigrateMovablePointStyle": true
 }

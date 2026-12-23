@@ -1,0 +1,74 @@
+{
+    "version": 11,
+    "randomSeed": "d6591d6f056819e5cccca9e3397476a3",
+    "graph": {
+        "viewport": {
+            "xmin": 0,
+            "ymin": 0,
+            "xmax": 10,
+            "ymax": 1
+        },
+        "showXAxis": false,
+        "showYAxis": false,
+        "userLockedViewport": true,
+        "squareAxes": false,
+        "__v12ViewportLatexStash": {
+            "xmin": "0",
+            "xmax": "10",
+            "ymin": "0",
+            "ymax": "1"
+        }
+    },
+    "expressions": {
+        "list": [
+            {
+                "type": "expression",
+                "id": "data",
+                "color": "#2d70b3",
+                "latex": "d_{raw}=\\operatorname{repeat}\\left(0,n\\right)"
+            },
+            {
+                "type": "expression",
+                "id": "n",
+                "color": "#2d70b3",
+                "latex": "n=128",
+                "hidden": true
+            },
+            {
+                "type": "expression",
+                "id": "67",
+                "color": "#388c46",
+                "latex": "d=\\frac{d_{raw}}{255}"
+            },
+            {
+                "type": "expression",
+                "id": "68",
+                "color": "#c74440",
+                "latex": "c=\\operatorname{hsv}\\left(\\frac{360i}{128},50,50\\right)"
+            },
+            {
+                "type": "expression",
+                "id": "69",
+                "color": "#2d70b3",
+                "latex": "i=\\left[1...128\\right]",
+                "hidden": true
+            },
+            {
+                "type": "expression",
+                "id": "65",
+                "color": "#c74440",
+                "latex": "\\operatorname{polygon}\\left(\\left(w\\left[i\\right],0\\right),\\left(w\\left[\\left(i+1\\right)\\right],0\\right),\\left(w\\left[\\left(i+1\\right)\\right],d\\left[i\\right]\\right),\\left(w\\left[i\\right],d\\left[i\\right]\\right)\\right)\\operatorname{for}i=\\left[1...n\\right]",
+                "colorLatex": "c",
+                "fillOpacity": "1"
+            },
+            {
+                "type": "expression",
+                "id": "62",
+                "color": "#388c46",
+                "latex": "w=\\frac{10}{\\operatorname{length}\\left(d\\right)}\\cdot\\left[0...128\\right]"
+            }
+        ]
+    },
+    "includeFunctionParametersInRandomSeed": true,
+    "doNotMigrateMovablePointStyle": true
+}
