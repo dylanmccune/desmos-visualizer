@@ -12,7 +12,7 @@ const graphOptions = {
 }
 let graphState = {};
 async function loadGraph() {
-    const response = await fetch('./state.json');
+    const response = await fetch('./graphs/circle.json');
     if (!response.ok) {
         throw new Error(`HTTP error: ${response.status}`);
     }
