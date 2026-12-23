@@ -8,28 +8,30 @@
 </head>
 
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <!-- Step 1: include our secure javascript file -->
-    <script src="https://www.desmos.com/api/v1.12/calculator.js?apiKey=657ad8200af84995b086ba0c4d3d340e"></script>
-    <form id="form">
-        <div>
-            <input type="radio" id="lines" name="style" value="lines" checked />
-            <label for="lines">Lines</label>
-        </div>
-        <div>
-            <input type="radio" id="circle" name="style" value="circle" />
-            <label for="circle">Circle</label>
-        </div>
-        <div>
-            <input type="radio" id="lines_rainbow" name="style" value="lines_rainbow" />
-            <label for="lines_rainbow">Lines (rainbow)</label>
-        </div>
-        <div>
-            <input type="radio" id="circle_rainbow" name="style" value="circle_rainbow" />
-            <label for="circle_rainbow">Circle (rainbow)</label>
-        </div>
-    </form>
+    <div id="input-container">
+        <input type="file" id="file" accept="audio/*">
+        <audio id="audio" controls></audio>
+        <!-- Step 1: include our secure javascript file -->
+        <script src="https://www.desmos.com/api/v1.12/calculator.js?apiKey=657ad8200af84995b086ba0c4d3d340e"></script>
+        <form id="form">
+            <div>
+                <input type="radio" id="lines" name="style" value="lines" checked />
+                <label for="lines">Lines</label>
+            </div>
+            <div>
+                <input type="radio" id="circle" name="style" value="circle" />
+                <label for="circle">Circle</label>
+            </div>
+            <div>
+                <input type="radio" id="lines_rainbow" name="style" value="lines_rainbow" />
+                <label for="lines_rainbow">Lines (rainbow)</label>
+            </div>
+            <div>
+                <input type="radio" id="circle_rainbow" name="style" value="circle_rainbow" />
+                <label for="circle_rainbow">Circle (rainbow)</label>
+            </div>
+        </form>
+    </div>
 
     <!-- Step 2: add an element to the page -->
     <div id="calculator"></div>
