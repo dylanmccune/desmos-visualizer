@@ -6,14 +6,17 @@
             "xmin": 0,
             "ymin": 0,
             "xmax": 10,
-            "ymax": 14.285714285714286
+            "ymax": 1
         },
+        "showXAxis": false,
+        "showYAxis": false,
+        "userLockedViewport": true,
         "squareAxes": false,
         "__v12ViewportLatexStash": {
-            "xmin": "-v_{px}+v_{x}",
-            "xmax": "v_{px}+v_{x}",
-            "ymin": "-v_{py}+v_{y}",
-            "ymax": "v_{py}+v_{y}"
+            "xmin": "0",
+            "xmax": "10",
+            "ymin": "0",
+            "ymax": "1"
         }
     },
     "expressions": {
@@ -35,133 +38,7 @@
                 "type": "expression",
                 "id": "67",
                 "color": "#388c46",
-                "latex": "d=\\frac{d_{raw}}{255}\\cdot2a_{y}"
-            },
-            {
-                "type": "folder",
-                "id": "30",
-                "title": "Viewport"
-            },
-            {
-                "type": "text",
-                "id": "36",
-                "folderId": "30",
-                "text": "Black screen border"
-            },
-            {
-                "type": "expression",
-                "id": "56",
-                "folderId": "30",
-                "color": "#000000",
-                "latex": "x\\ge b_{x}+2a_{x}",
-                "lines": false,
-                "fillOpacity": "1"
-            },
-            {
-                "type": "expression",
-                "id": "58",
-                "folderId": "30",
-                "color": "#000000",
-                "latex": "y\\ge b_{y}+2a_{y}",
-                "lines": false,
-                "fillOpacity": "1"
-            },
-            {
-                "type": "text",
-                "id": "38",
-                "folderId": "30",
-                "text": "Aspect ratio: a_x:a_y"
-            },
-            {
-                "type": "expression",
-                "id": "2",
-                "folderId": "30",
-                "color": "#2d70b3",
-                "latex": "a_{x}=5",
-                "hidden": true,
-                "slider": {
-                    "hardMin": true,
-                    "min": "0"
-                }
-            },
-            {
-                "type": "expression",
-                "id": "3",
-                "folderId": "30",
-                "color": "#388c46",
-                "latex": "a_{y}=3",
-                "hidden": true,
-                "slider": {
-                    "hardMin": true,
-                    "min": "0"
-                }
-            },
-            {
-                "type": "text",
-                "id": "40",
-                "folderId": "30",
-                "text": "Screen center: (v_x,v_y)"
-            },
-            {
-                "type": "expression",
-                "id": "52",
-                "folderId": "30",
-                "color": "#388c46",
-                "latex": "v_{x}=b_{x}+v_{px}"
-            },
-            {
-                "type": "expression",
-                "id": "53",
-                "folderId": "30",
-                "color": "#6042a6",
-                "latex": "v_{y}=b_{y}+v_{py}"
-            },
-            {
-                "type": "text",
-                "id": "42",
-                "folderId": "30",
-                "text": "Real-life screen aspect ratio"
-            },
-            {
-                "type": "expression",
-                "id": "9",
-                "folderId": "30",
-                "color": "#6042a6",
-                "latex": "a_{r}=\\frac{\\operatorname{width}}{\\operatorname{height}}"
-            },
-            {
-                "type": "text",
-                "id": "44",
-                "folderId": "30",
-                "text": "Screen domain and range"
-            },
-            {
-                "type": "expression",
-                "id": "21",
-                "folderId": "30",
-                "color": "#c74440",
-                "latex": "v_{px}=\\max\\left(a_{x},a_{r}a_{y}\\right)"
-            },
-            {
-                "type": "expression",
-                "id": "20",
-                "folderId": "30",
-                "color": "#000000",
-                "latex": "v_{py}=\\max\\left(a_{y},\\frac{a_{x}}{a_{r}}\\right)"
-            },
-            {
-                "type": "expression",
-                "id": "46",
-                "folderId": "30",
-                "color": "#2d70b3",
-                "latex": "b_{x}=0"
-            },
-            {
-                "type": "expression",
-                "id": "47",
-                "folderId": "30",
-                "color": "#388c46",
-                "latex": "b_{y}=0"
+                "latex": "d=\\frac{d_{raw}}{255}"
             },
             {
                 "type": "expression",
