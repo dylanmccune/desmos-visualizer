@@ -1,7 +1,28 @@
 const file = document.getElementById("file"); // file uploader
 const audio = document.getElementById("audio"); // you play audio through this
-const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
-const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+// const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
+// const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+
+const n = 128;
+
+const graphOptions = {
+    "pointsOfInterest": false,
+    "expressionsCollapsed": true,
+    "settingsMenu": false,
+}
+let graphState = {};
+async function loadGraph() {
+    const response = await fetch('./state.json');
+    if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+    }
+    graphState = await response.json();
+    calculator.setState(graphState);
+}
+
+var elt = document.getElementById('calculator');
+var calculator = Desmos.GraphingCalculator(elt, graphOptions);
+loadGraph();
 
 file.onchange = () => { // makes the function run whenever you upload a file
     if (!file.files.length) return; // only run if a file was selected
@@ -23,7 +44,7 @@ audio.onplay = () => { // upon playing the song
         source.connect(analyzer); // connect analyzer to the audio 
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 256; // scary fast fourier transform, the math that lets this happen
+        analyzer.fftSize = 2 * n; // scary fast fourier transform, the math that lets this happen
 
         analyzer.smoothingTimeConstant = 0.8;
 
@@ -38,22 +59,9 @@ audio.onplay = () => { // upon playing the song
 function draw() { // define a function called 'draw'
     analyzer.getByteFrequencyData(data);
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
-
-    const barWidth = canvas.width / data.length; // define a bar width
-
-    for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-        const height = data[i];
-
-        ctx.fillRect(
-            i * barWidth,
-            canvas.height - height,
-            barWidth - 1,
-            height
-        ); // create one bar!
-        ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 50%)`;
-    }
-    exp = "d = \\left[" + data.toString() + "\\right]"
+    exp = "d_{raw} = \\left[" + data.toString() + "\\right]"
     calculator.setExpression({ id: 'data', latex: exp });
     requestAnimationFrame(draw);
 }
+
+calculator.setExpression({ id: 'n', latex: `n=${n}` });
